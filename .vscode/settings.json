@@ -24,7 +24,7 @@
   },
   "editor.cursorBlinking": "phase",
   "editor.cursorSmoothCaretAnimation": "on",
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.fontFamily": "Berkeley Mono",
   "editor.fontLigatures": false,
   "editor.fontSize": 14,
