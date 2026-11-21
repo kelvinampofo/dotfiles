@@ -20,9 +20,7 @@
 .config/fish/functions/v.fish|$HOME/.config/fish/functions/v.fish
 
 # Apps
-.config/rex/init.lua|$HOME/.config/rex/init.lua
-.config/rex/projects.lua|$HOME/.config/rex/projects.lua
-.config/rex/scripts.lua|$HOME/.config/rex/scripts.lua
+.config/rex|$HOME/.config/rex
 .config/ghostty/config.ghostty|$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty
 .vscode/settings.json|$HOME/Library/Application Support/Code/User/settings.json
 .vscode/keybindings.json|$HOME/Library/Application Support/Code/User/keybindings.json
