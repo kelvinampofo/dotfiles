@@ -1,6 +1,6 @@
 .PHONY: help bootstrap install uninstall doctor check fish macos brew brew-check
 
-SCRIPTS := scripts/doctor scripts/fish scripts/install scripts/lib scripts/macos scripts/uninstall
+SCRIPTS := $(wildcard scripts/*)
 
 help:
 	@echo "Targets:"

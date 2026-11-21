@@ -15,20 +15,10 @@ check_command() {
 	fi
 }
 
-check_file() {
-	local path="$1"
-
-	if [ -e "$repo_root/$path" ]; then
-		ok "$path"
-	else
-		warn "$path is missing"
-	fi
-}
-
 check_brew_bundle() {
 	local output
 
-	if output="$(brew bundle check --verbose --file="$repo_root/Brewfile" 2>&1)"; then
+	if output="$(brew bundle check --no-upgrade --verbose --file="$repo_root/Brewfile" 2>&1)"; then
 		ok "Brewfile bundle is satisfied"
 	else
 		warn "Brewfile bundle needs attention"
@@ -65,10 +55,6 @@ section "Tools"
 for command_name in brew fish git; do
 	check_command "$command_name"
 done
-
-section "Files"
-check_file "Brewfile"
-check_file "links.manifest"
 
 section "Homebrew"
 check_brew_bundle

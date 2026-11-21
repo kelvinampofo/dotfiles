@@ -4,7 +4,7 @@ repo_root="$(git -C "$(dirname "${BASH_SOURCE[0]}")/.." rev-parse --show-topleve
 manifest="$repo_root/links.manifest"
 status=0
 
-# Only use terminal formatting when output is going straight to a terminal
+# format output only when it goes straight to a terminal
 if [ -t 1 ]; then
 	green="$(tput setaf 2)"
 	yellow="$(tput setaf 3)"
@@ -27,7 +27,7 @@ ok() {
 
 warn() {
 	printf '  %s[warn]%s %s\n' "$yellow" "$reset" "$1"
-	# Keep going after a warning, but make the script exit non-zero.
+	# keep going after a warning but exit non-zero
 	status=1
 }
 
@@ -41,12 +41,11 @@ each_manifest_entry() {
 		return
 	fi
 
-	# links.manifest uses source|target lines. IFS='|' makes read split there.
+	# manifest lines are source|target
 	while IFS='|' read -r source target; do
 		[ -n "$source" ] || continue
 		[[ "$source" != "#"* ]] || continue
 
-		# Expand a leading literal $HOME in the manifest target.
 		"$callback" "$source" "${target/#\$HOME/$HOME}"
 	done <"$manifest"
 }
