@@ -22,9 +22,15 @@ rex.action{
   description = "Run a package.json script below the focused pane",
   category    = "Projects",
   run         = function(ctx)
-    local dir = focused_folder()
-    local text = read(dir .. "/package.json")
-    if text == nil then error("No package.json in " .. dir, 0) end
+    -- search upwards like npm, so subfolders of a project work
+    local start = focused_folder()
+    local dir, text = start, nil
+    while dir ~= nil and dir ~= "" do
+      text = read(dir .. "/package.json")
+      if text ~= nil then break end
+      dir = dir:match("^(.*)/[^/]+$")
+    end
+    if text == nil then error("No package.json in " .. start .. " or above.", 0) end
 
     local ok, package = pcall(rex.json.decode, text)
     if not ok then error("Could not read " .. dir .. "/package.json", 0) end
