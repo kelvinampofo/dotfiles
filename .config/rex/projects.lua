@@ -4,13 +4,13 @@ local shell = "com.superlogical.terminal.shell"
 
 -- folders in root with a .git directory, skipping linked worktrees
 local function projects()
-  local r, err = rex.exec{
+  local result, err = rex.exec{
     "find", root, "-mindepth", "2", "-maxdepth", "2", "-type", "d", "-name", ".git",
   }
-  if r == nil then error(err, 0) end
+  if result == nil then error(err, 0) end
 
   local items = {}
-  for marker in r.stdout:gmatch("[^\n]+") do
+  for marker in result.stdout:gmatch("[^\n]+") do
     local dir = marker:sub(1, -6)
     items[#items + 1] = {
       id       = dir,
