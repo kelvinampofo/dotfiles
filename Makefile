@@ -43,4 +43,4 @@ brew:
 	brew bundle --file=Brewfile
 
 brew-check:
-	brew bundle check --file=Brewfile
+	brew bundle check --no-upgrade --file=Brewfile
