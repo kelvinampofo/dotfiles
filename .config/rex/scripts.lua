@@ -19,7 +19,7 @@ end
 rex.action{
   name        = "run_script",
   title       = "Run Script…",
-  description = "Run a package.json script below the focused pane",
+  description = "Run an npm script below the focused pane",
   category    = "Projects",
   run         = function(ctx)
     -- search upwards like npm, so subfolders of a project work
@@ -32,8 +32,8 @@ rex.action{
     end
     if text == nil then error("No package.json in " .. start .. " or above.", 0) end
 
-    local ok, package = pcall(rex.json.decode, text)
-    if not ok then error("Could not read " .. dir .. "/package.json", 0) end
+    local package, err = rex.json.decode(text)
+    if package == nil then error("Could not read " .. dir .. "/package.json: " .. err, 0) end
 
     local items = {}
     for name, command in pairs(package.scripts or {}) do
@@ -49,7 +49,7 @@ rex.action{
 
     local name, why, detail = rex.ui.pick{
       title       = "Run script",
-      placeholder = "package.json",
+      placeholder = "Filter npm scripts",
       items       = items,
     }
     if name == nil then
